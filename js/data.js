@@ -29,7 +29,6 @@ const PORTFOLIO = {
       "Mon stage de 1re année à la <strong>DSI de l'hôpital NOVO de Pontoise</strong> m'a confronté à un SI critique : des soignants qui ont besoin d'un poste qui fonctionne <em>tout de suite</em>, des données de santé à protéger et des procédures strictes. C'est là que je me suis vraiment tourné vers la sécurité.",
       "Après le BTS, je vise un <strong>Bachelor Cybersécurité, Systèmes et Réseaux</strong> pour devenir administrateur systèmes et réseaux orienté sécurité.",
     ],
-    qualites: ["Rigueur", "Autonomie", "Sens du service", "Calme sous pression", "Curiosité", "Documentation"],
     email: "maarofadame@gmail.com",
     linkedin: "https://www.linkedin.com/in/adamemaarof",
     github: "https://github.com/adamemaarof",

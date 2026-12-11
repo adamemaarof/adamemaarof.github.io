@@ -173,7 +173,6 @@
   /* ---------------- Profil ---------------- */
   $("#avatar").innerHTML = D.profil.photo ? `<img src="${esc(D.profil.photo)}" alt="Photo de ${esc(fullName)}">` : esc(cleanInitials.toUpperCase());
   $("#about").innerHTML = D.profil.apropos.map((p) => `<p>${p}</p>`).join(""); // HTML autorisé (contenu écrit par toi)
-  $("#softskills").innerHTML = D.profil.qualites.map((q) => `<span class="chip">${esc(q)}</span>`).join("");
   $("#timeline").innerHTML = D.parcours.map((p) => `
     <li class="${p.current ? "current" : ""}">
       <div class="tl__date">${esc(p.date)}</div>
