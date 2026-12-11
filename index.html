@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — BTS SIO SISR</title>
+  <meta name="description" content="Portfolio professionnel — BTS Services Informatiques aux Organisations, option SISR (Solutions d'Infrastructure, Systèmes et Réseaux).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="#accueil" class="nav__logo" aria-label="Accueil">
+        <span class="mono">~/</span><span id="nav-initials">XX</span><span class="blink">_</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Navigation principale">
+        <a href="#profil">Profil</a>
+        <a href="#competences">Compétences</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#synthese">Synthèse E5</a>
+        <a href="#stages">Stages</a>
+        <a href="#veille">Veille</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Changer de thème" title="Changer de thème">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="progress" id="progress"></div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ ACCUEIL ============ -->
+    <section class="hero" id="accueil">
+      <canvas id="net-bg" aria-hidden="true"></canvas>
+      <div class="container hero__grid">
+        <div class="hero__text reveal">
+          <p class="eyebrow mono" id="hero-status"><span class="dot"></span> Disponible — alternance / poursuite d'études</p>
+          <h1>Bonjour, je suis<br><span class="grad" id="hero-name">Prénom Nom</span></h1>
+          <p class="hero__role mono">&gt; <span id="typed"></span><span class="caret">|</span></p>
+          <p class="hero__pitch" id="hero-pitch"></p>
+          <div class="hero__cta">
+            <a href="#realisations" class="btn btn--primary">Voir mes réalisations</a>
+            <a href="#" class="btn btn--ghost" id="cv-link" download>Télécharger mon CV</a>
+          </div>
+        </div>
+
+        <div class="terminal reveal" aria-label="Terminal décoratif">
+          <div class="terminal__bar">
+            <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+            <span class="terminal__title mono" id="term-title">admin@srv-portfolio: ~</span>
+          </div>
+          <pre class="terminal__body mono" id="terminal"></pre>
+        </div>
+      </div>
+
+      <div class="container stats reveal" id="stats"></div>
+      <a href="#profil" class="scroll-hint" aria-label="Défiler vers le profil"><span></span></a>
+    </section>
+
+    <!-- ============ PROFIL ============ -->
+    <section class="section" id="profil">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">01 — profil</p>
+          <h2>Qui suis-je ?</h2>
+        </header>
+        <div class="profil__grid">
+          <div class="profil__about reveal">
+            <div class="avatar" id="avatar"></div>
+            <div id="about"></div>
+            <div class="softskills" id="softskills"></div>
+          </div>
+          <div class="reveal">
+            <h3 class="h3">Parcours</h3>
+            <ol class="timeline" id="timeline"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPETENCES ============ -->
+    <section class="section section--alt" id="competences">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">02 — compétences</p>
+          <h2>Ce que je sais faire</h2>
+          <p class="lead">Compétences techniques acquises en formation, en stage et en projets personnels, puis couverture du référentiel officiel du BTS SIO option SISR.</p>
+        </header>
+
+        <div class="skills" id="skills"></div>
+
+        <h3 class="h3 reveal" style="margin-top:4rem">Couverture du référentiel BTS SIO</h3>
+        <p class="muted reveal">Calculée automatiquement à partir des réalisations. Cliquez sur une compétence pour voir les réalisations qui la mobilisent.</p>
+        <div class="blocs" id="blocs"></div>
+      </div>
+    </section>
+
+    <!-- ============ REALISATIONS ============ -->
+    <section class="section" id="realisations">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">03 — réalisations professionnelles</p>
+          <h2>Mes réalisations</h2>
+          <p class="lead">Chaque réalisation est documentée : contexte, objectifs, environnement technique, mise en œuvre, résultats et compétences mobilisées.</p>
+        </header>
+        <div class="filters reveal" id="filters" role="tablist" aria-label="Filtrer les réalisations"></div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <!-- ============ SYNTHESE ============ -->
+    <section class="section section--alt" id="synthese">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">04 — épreuve E5</p>
+          <h2>Tableau de synthèse</h2>
+          <p class="lead">Croisement de mes réalisations avec les compétences du bloc 1 « Support et mise à disposition de services informatiques ». Passez la souris sur une case pour le détail, cliquez sur une ligne pour ouvrir la réalisation.</p>
+        </header>
+        <div class="synth-tools reveal">
+          <label class="switch"><input type="checkbox" id="synth-all"><span></span> Afficher aussi les blocs 2 et 3</label>
+          <button class="btn btn--ghost btn--sm" id="print-synth">Imprimer / PDF</button>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="synth" id="synth"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAGES ============ -->
+    <section class="section" id="stages">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">05 — expérience</p>
+          <h2>Stages en entreprise</h2>
+        </header>
+        <div class="stages" id="stages-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ VEILLE ============ -->
+    <section class="section section--alt" id="veille">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">06 — veille technologique</p>
+          <h2 id="veille-title">Veille technologique</h2>
+          <p class="lead" id="veille-intro"></p>
+        </header>
+        <div class="veille__grid">
+          <aside class="veille__method reveal" id="veille-method"></aside>
+          <div class="veille__feed" id="veille-feed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">07 — certifications</p>
+          <h2>Certifications & attestations</h2>
+        </header>
+        <div class="certs" id="certs"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--alt" id="contact">
+      <div class="container contact reveal">
+        <p class="kicker mono">08 — contact</p>
+        <h2>Travaillons ensemble</h2>
+        <p class="lead" id="contact-text"></p>
+        <div class="contact__links" id="contact-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner mono">
+      <span id="footer-text"></span>
+      <a href="#accueil">↑ haut de page</a>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__panel">
+      <button class="icon-btn modal__close" data-close aria-label="Fermer">✕</button>
+      <div id="modal-content"></div>
+    </article>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="draft-banner" id="draft-banner" hidden>
+    ⚠ Contenu d'exemple encore présent — à personnaliser dans <code>js/data.js</code> (ce bandeau disparaît quand toutes les entrées <code>draft</code> sont retirées).
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
