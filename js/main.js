@@ -266,6 +266,7 @@
     const schema = r.schema && window.SCHEMAS?.[r.schema];
     $("#modal-content").innerHTML = `
       <div class="m__meta"><span class="chip chip--accent">${esc(r.contexte)}</span><span class="chip">${esc(r.periode)}</span><span class="chip">${esc(r.categorie)}</span></div>
+      ${r.contexte.startsWith("Stage") && D.stages[0]?.logo ? `<img class="m__logo" src="${esc(D.stages[0].logo)}" alt="Logo ${esc(D.stages[0].entreprise)}">` : ""}
       <h2 class="m__title" id="modal-title">${r.icon || ""} ${esc(r.titre)}</h2>
       ${r.besoin ? `<div class="m__besoin"><span class="m__besoin-k mono">Le besoin</span><p>${esc(r.besoin)}</p></div>` : ""}
       <p class="lead">${esc(r.resume)}</p>
@@ -350,7 +351,7 @@
     <article class="stage reveal">
       ${badge(s)}
       <div class="stage__head">
-        <div class="stage__logo">${s.logo ? `<img src="${esc(s.logo)}" alt="Logo ${esc(s.entreprise)}">` : esc((s.entreprise.replace(/[\[\]]/g, "")[0] || "?").toUpperCase())}</div>
+        <div class="stage__logo${s.logo ? " has-img" : ""}">${s.logo ? `<img src="${esc(s.logo)}" alt="Logo ${esc(s.entreprise)}">` : esc((s.entreprise.replace(/[\[\]]/g, "")[0] || "?").toUpperCase())}</div>
         <div><h3>${esc(s.entreprise)}</h3><div class="stage__sub">${esc(s.secteur)} · ${esc(s.lieu)}</div></div>
       </div>
       <div class="stage__meta"><span class="chip chip--accent">${esc(s.annee)}</span>${s.poste ? `<span class="chip chip--accent">${esc(s.poste)}</span>` : ""}<span class="chip">${esc(s.periode)}</span><span class="chip">${esc(s.duree)}</span>${s.tuteur ? `<span class="chip">Tuteur : ${esc(s.tuteur)}</span>` : ""}</div>

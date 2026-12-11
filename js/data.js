@@ -343,7 +343,7 @@ const PORTFOLIO = {
       duree: "4 semaines",
       tuteur: "",
       poste: "Technicien informatique",
-      logo: "",
+      logo: "assets/img/logo-novo.jpg",
       missions: [
         "Installation, configuration et réinstallation de PC (Windows, logiciels, imprimantes)",
         "Diagnostic et réparation de pannes matérielles et logicielles, assistance aux utilisateurs",
