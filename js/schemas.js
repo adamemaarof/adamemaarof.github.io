@@ -55,14 +55,14 @@
     pbs: {
       legende: "Cycle de sauvegarde RP-08 : sauvegardes planifiées vers Proxmox Backup Server, rétention, puis restauration testée.",
       svg: svg("pbs", 760, 240, `
-        ${box(10, 60, 200, 110, "Proxmox VE", ["machines virtuelles", "conteneurs LXC"])}
-        ${box(550, 60, 200, 110, "Proxmox Backup Server", ["datastore dédié", "permissions", "politique de rétention"], true)}
+        ${box(10, 50, 200, 130, "Proxmox VE", ["8 machines critiques", "pfSense, AD/DNS, BDD,", "web, HAProxy, LXC 104"])}
+        ${box(550, 50, 200, 130, "PBS — VM 140", ["stockage pbs-g4", "rétention 7 j / 4 sem.", "/ 3 mois"], true)}
         <line class="sch-l" x1="214" y1="95" x2="546" y2="95" marker-end="url(#pbs-a)"/>
-        <text class="sch-k" x="380" y="82" text-anchor="middle">jobs de sauvegarde planifiés</text>
-        <text class="sch-s" x="380" y="112" text-anchor="middle">incrémental et dédupliqué</text>
+        <text class="sch-k" x="380" y="82" text-anchor="middle">chaque jour à 21:00, mode snapshot</text>
+        <text class="sch-s" x="380" y="112" text-anchor="middle">incrémental et dédupliqué — RPO 24 h</text>
         <path class="sch-tun" d="M546 140 L214 140" marker-end="url(#pbs-h)"/>
-        <text class="sch-k" x="380" y="160" text-anchor="middle">restauration testée (VM et LXC)</text>
-        <text class="sch-s" x="380" y="208" text-anchor="middle">Procédure PRA : en cas de sinistre, on restaure depuis le PBS</text>
+        <text class="sch-k" x="380" y="160" text-anchor="middle">restauration testée : VM 920, CT 904</text>
+        <text class="sch-s" x="380" y="212" text-anchor="middle">RTO mesuré : environ 3 min (24 s de restauration + démarrage)</text>
       `, "Schéma de la sauvegarde : Proxmox VE vers Proxmox Backup Server, puis restauration"),
     },
     ad: {
