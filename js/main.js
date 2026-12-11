@@ -261,17 +261,27 @@
   function openProject(id) {
     const r = D.realisations.find((x) => x.id === id); if (!r) return;
     const list = (a) => (a && a.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "<p class='muted'>—</p>");
+    const table = (head, rows) => `<div class="m__table"><table><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const section = (title, html) => `<div class="m__section"><h4>${title}</h4>${html}</div>`;
+    const schema = r.schema && window.SCHEMAS?.[r.schema];
     $("#modal-content").innerHTML = `
       <div class="m__meta"><span class="chip chip--accent">${esc(r.contexte)}</span><span class="chip">${esc(r.periode)}</span><span class="chip">${esc(r.categorie)}</span></div>
       <h2 class="m__title" id="modal-title">${r.icon || ""} ${esc(r.titre)}</h2>
+      ${r.besoin ? `<div class="m__besoin"><span class="m__besoin-k mono">Le besoin</span><p>${esc(r.besoin)}</p></div>` : ""}
       <p class="lead">${esc(r.resume)}</p>
+      ${schema ? `<figure class="m__schema">${schema.svg}<figcaption>${esc(schema.legende)}</figcaption></figure>` : ""}
       <div class="m__grid">
         <div class="m__box"><h4>Objectifs</h4>${list(r.objectifs)}</div>
         <div class="m__box"><h4>Environnement technique</h4>${list(r.environnement)}</div>
       </div>
-      ${r.etapes?.length ? `<div class="m__section"><h4>Mise en œuvre</h4><ol class="steps">${r.etapes.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>` : ""}
-      ${r.images?.length ? `<div class="m__section"><h4>Captures</h4>${r.images.map((src) => `<img class="m__img" src="${esc(src)}" alt="Capture — ${esc(r.titre)}" loading="lazy">`).join("")}</div>` : ""}
-      ${r.resultats ? `<div class="m__section"><h4>Résultats</h4><p>${esc(r.resultats)}</p></div>` : ""}
+      ${r.termes?.length ? section("Les termes expliqués", `<dl class="m__terms">${r.termes.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>`) : ""}
+      ${r.choix?.length ? section("Choix techniques justifiés", table(["Choix", "Pourquoi", "Alternative écartée"], r.choix)) : ""}
+      ${r.etapes?.length ? section("Mise en œuvre", `<ol class="steps">${r.etapes.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`) : ""}
+      ${r.images?.length ? section("Captures", r.images.map((im) => { const src = im.src || im, cap = im.legende || ""; return `<figure class="m__fig"><a href="${esc(src)}" target="_blank" rel="noopener"><img class="m__img" src="${esc(src)}" alt="${esc(cap || "Capture — " + r.titre)}" loading="lazy"></a>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`; }).join("")) : ""}
+      ${r.tests?.length ? section("Tests et preuves", table(["Test", "Attendu", "Obtenu"], r.tests)) : ""}
+      ${r.difficultes?.length ? section("Difficultés rencontrées", table(["Problème", "Analyse et solution"], r.difficultes)) : ""}
+      ${r.resultats ? section("Résultats", `<p>${esc(r.resultats)}</p>`) : ""}
+      ${r.limites?.length ? section("Limites et améliorations", list(r.limites)) : ""}
       <div class="m__section"><h4>Compétences mobilisées</h4><div class="m__comps">
         ${r.competences.map((c) => `<div class="m__comp">${compChips([c])}<span>${esc(COMP[c]?.label || "")}</span></div>`).join("")}
       </div></div>
@@ -354,8 +364,8 @@
   $("#veille-intro").textContent = V.intro;
   $("#veille-method").innerHTML = `
     <h4>Méthode</h4><p class="muted" style="font-size:.9rem">${esc(V.methode)}</p>
-    <h4>Outils</h4><ul>${V.outils.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
-    <h4>Sources</h4><ul>${V.sources.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>`;
+    ${V.outils.length ? `<h4>Outils</h4><ul>${V.outils.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}
+    ${V.sources.length ? `<h4>Sources</h4><ul>${V.sources.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}`;
   const months = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   $("#veille-feed").innerHTML = [...V.articles].sort((a, b) => b.date.localeCompare(a.date)).map((a) => {
     const d = new Date(a.date + "T12:00:00");
