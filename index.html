@@ -133,7 +133,10 @@
         </header>
         <div class="synth-tools reveal">
           <label class="switch"><input type="checkbox" id="synth-all"><span></span> Afficher aussi les blocs 2 et 3</label>
-          <button class="btn btn--ghost btn--sm" id="print-synth">Imprimer / PDF</button>
+          <span style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <a class="btn btn--ghost btn--sm" href="assets/docs/tableau-synthese-E5-MAAROF.xlsx" download>Tableau officiel (Excel)</a>
+            <button class="btn btn--ghost btn--sm" id="print-synth">Imprimer / PDF</button>
+          </span>
         </div>
         <div class="table-wrap reveal">
           <table class="synth" id="synth"></table>
